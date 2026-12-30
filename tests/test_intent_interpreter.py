@@ -24,6 +24,7 @@ from services.twilio_groq_voice import (
     STAGE_SOLUTION,
     TwoWayAIVoiceService,
 )
+from tests.frozen_clock import freeze_voice_service_clock
 
 
 class FakeInterpreter:
@@ -53,6 +54,7 @@ class ContextualIntentTests(unittest.TestCase):
         self.zone = self.calendar.timezone
         self.now = datetime(2026, 6, 22, 8, 0, tzinfo=self.zone)
         self.calendar._now_fn = lambda: self.now
+        freeze_voice_service_clock(self, self.calendar.now)
 
     def tearDown(self):
         self.temp_dir.cleanup()
